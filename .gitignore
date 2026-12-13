@@ -1,0 +1,55 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Данные (1,1 ГБ CSV + Parquet, не храним в git) ---
+data/
+*.parquet
+
+# --- Артефакты прогонов: логи, статистика шагов, временные выгрузки ---
+artifacts/
+logs/
+*.log
+
+# --- Модели: бинарники тяжёлые, метаданные оставляем ---
+models/*
+!models/lgbm_meta.json
+*.joblib
+
+# --- Отчёты: графики и метрики в git, документ собирается локально ---
+reports/*.docx
+reports/*.pdf
+
+# --- Локальное окружение и секреты ---
+.env
+.env.*
+!.env.example
+tools/
+
+# --- IDE и ОС ---
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Временные файлы отладки/прогонов (_dump.py, _ch_head.bin, _temp/ и т.п.) ---
+# Класс [!_] намеренно пропускает __init__.py: он тоже начинается с подчёркивания.
+_[!_]*
+
+# --- Прочее ---
+*.tmp
+*.bak
+*.orig
+*.rej
+

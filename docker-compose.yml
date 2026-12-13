@@ -1,0 +1,27 @@
+# ClickHouse для аналитической витрины. Все параметры берутся из .env
+# (те же переменные читает src/config.py), поэтому код и контейнер согласованы.
+# Spark в контейнере не запускается: он работает локально в JVM на хосте.
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    container_name: ch-automl
+    restart: unless-stopped
+    ports:
+      - "${CLICKHOUSE_PORT:-8123}:8123"   # HTTP-интерфейс (clickhouse-connect)
+      - "${CLICKHOUSE_NATIVE_PORT:-9000}:9000"   # нативный протокол (clickhouse-client)
+    environment:
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-default}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-automl}
+    volumes:
+      - ch-data:/var/lib/clickhouse
+      - ./docker/clickhouse/init:/docker-entrypoint-initdb.d:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+volumes:
+  ch-data:

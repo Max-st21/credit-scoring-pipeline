@@ -1,0 +1,22 @@
+# Единый перевод строки в репозитории; скрипты запуска — по правилам платформы.
+* text=auto eol=lf
+
+*.py    text
+*.md    text
+*.json  text
+*.yml   text
+*.yaml  text
+*.toml  text
+*.sh    text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.ps1   text eol=crlf
+
+# Бинарные файлы: git не должен их нормализовать и показывать diff построчно
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.docx  binary
+*.xlsx  binary
+*.parquet binary
+*.joblib binary
